@@ -1,5 +1,6 @@
 import { PieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 import type { LogStats } from '../types/log';
+import type { TooltipProps } from 'recharts';
 
 interface ChartsProps {
   stats: LogStats;
@@ -76,8 +77,8 @@ export function Charts({ stats }: ChartsProps) {
                 contentStyle={{ background: '#1e293b', border: '1px solid #334155', borderRadius: 8 }}
                 labelStyle={{ color: '#94a3b8' }}
                 itemStyle={{ color: '#e2e8f0' }}
-                formatter={(val: number) => [val, '出现次数']}
-                labelFormatter={(_, payload) => payload?.[0]?.payload?.full ?? ''}
+                formatter={(val) => [String(val), '出现次数']}
+                labelFormatter={(_, payload) => (payload as TooltipProps<string, string>['payload'])?.[0]?.payload?.full ?? ''}
               />
               <Bar dataKey="count" fill="#ef4444" radius={[0, 3, 3, 0]} />
             </BarChart>
@@ -99,8 +100,8 @@ export function Charts({ stats }: ChartsProps) {
                 contentStyle={{ background: '#1e293b', border: '1px solid #334155', borderRadius: 8 }}
                 labelStyle={{ color: '#94a3b8' }}
                 itemStyle={{ color: '#e2e8f0' }}
-                formatter={(val: number) => [val, '出现次数']}
-                labelFormatter={(_, payload) => payload?.[0]?.payload?.full ?? ''}
+                formatter={(val) => [String(val), '出现次数']}
+                labelFormatter={(_, payload) => (payload as TooltipProps<string, string>['payload'])?.[0]?.payload?.full ?? ''}
               />
               <Bar dataKey="count" fill="#a855f7" radius={[0, 3, 3, 0]} />
             </BarChart>
